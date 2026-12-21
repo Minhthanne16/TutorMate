@@ -17,11 +17,12 @@
   --color-border: #e2e8f0;
   --color-input: #cbd5e1;
   --color-ring: #0d9488;
-  --color-success: #16a34a;
+  /* Bậc 700 thay cho 600 để chữ trên nền *-soft đạt tương phản 4.5:1 (WCAG AA) */
+  --color-success: #15803d;
   --color-success-soft: #dcfce7;
-  --color-warning: #d97706;
+  --color-warning: #b45309;
   --color-warning-soft: #fef3c7;
-  --color-destructive: #dc2626;
+  --color-destructive: #b91c1c;
   --color-destructive-soft: #fee2e2;
 
   --radius-lg: 0.75rem;

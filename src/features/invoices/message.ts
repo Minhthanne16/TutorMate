@@ -1,6 +1,11 @@
 import { formatPeriod, invoiceTotal } from '@/lib/fee'
 import { formatVNDShort } from '@/lib/money'
-import { publicInvoiceUrl, type InvoiceWithRefs } from './api'
+import type { InvoiceWithRefs } from './api'
+
+// Để ở đây thay vì api.ts: trang phụ huynh dùng QrPayment -> copyText, không được kéo supabase-js vào bundle.
+export function publicInvoiceUrl(token: string): string {
+  return `${window.location.origin}/p/${token}`
+}
 
 /** Tin nhắn soạn sẵn để giáo viên dán vào Zalo. */
 export function buildParentMessage(invoice: InvoiceWithRefs): string {

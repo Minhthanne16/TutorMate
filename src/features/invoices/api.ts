@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase, unwrap } from '@/lib/supabase'
-import type { ClassRow, Invoice, PublicInvoice, Student } from '@/lib/types'
+import type { ClassRow, Invoice, Student } from '@/lib/types'
 import { buildTransferContent, calculateFee, type AttendanceStatus } from '@/lib/fee'
 import { periodRange } from '@/lib/date'
 
@@ -192,17 +192,3 @@ export function useUpdateInvoice(id: string) {
   })
 }
 
-export function usePublicInvoice(token: string) {
-  return useQuery({
-    queryKey: ['public-invoice', token],
-    retry: 1,
-    queryFn: async () => {
-      const data = unwrap(await supabase.rpc('get_public_invoice', { token })) as PublicInvoice | null
-      return data
-    },
-  })
-}
-
-export function publicInvoiceUrl(token: string): string {
-  return `${window.location.origin}/p/${token}`
-}

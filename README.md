@@ -3,7 +3,18 @@
 Điểm danh 1 chạm → tự tính học phí → gửi link hóa đơn kèm mã VietQR cho phụ huynh.
 Stack: React + Vite + TypeScript, Tailwind CSS v4, component kiểu shadcn/ui, Lucide, TanStack Query, Supabase (Postgres + Auth + RLS).
 
-## Chạy trên máy (khoảng 10 phút)
+## Chạy demo trên máy, không cần tạo Supabase cloud (cần Docker Desktop)
+
+```bash
+npm install
+npx supabase start          # Postgres + Auth chạy trong Docker, tự chạy migration + supabase/seed.sql
+cp .env.example .env.local  # VITE_SUPABASE_URL=http://127.0.0.1:54321, VITE_SUPABASE_ANON_KEY = ANON_KEY trong `npx supabase status -o env`
+npm run dev                 # http://localhost:5173 – đăng nhập demo@solop.vn / demo1234
+```
+
+`npx supabase db reset` để xóa sạch và nạp lại dữ liệu demo. `npx supabase stop` để tắt. Studio xem dữ liệu: http://127.0.0.1:54323
+
+## Chạy trên máy với Supabase cloud (khoảng 10 phút)
 
 **1. Cài đặt**
 

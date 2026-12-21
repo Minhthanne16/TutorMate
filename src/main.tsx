@@ -8,7 +8,6 @@ import '@fontsource/be-vietnam-pro/500.css'
 import '@fontsource/be-vietnam-pro/600.css'
 import '@fontsource/be-vietnam-pro/700.css'
 import './index.css'
-import { AuthProvider } from '@/features/auth/AuthProvider'
 import { router } from '@/app/router'
 
 const queryClient = new QueryClient({
@@ -20,10 +19,8 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-        <Toaster position="top-center" richColors closeButton />
-      </AuthProvider>
+      <RouterProvider router={router} />
+      <Toaster position="top-center" richColors closeButton />
     </QueryClientProvider>
   </StrictMode>,
 )
