@@ -7,7 +7,7 @@ import { formatDayShort } from '@/lib/date'
 import { formatPeriod, invoiceTotal } from '@/lib/fee'
 import { formatVNDShort } from '@/lib/money'
 import { cn } from '@/lib/utils'
-import { usePublicInvoice } from '@/features/invoices/api'
+import { usePublicInvoice } from './api'
 
 const SESSION_LABEL = {
   present: { text: 'Có mặt', className: 'bg-success-soft text-success' },
@@ -24,7 +24,7 @@ export function PublicInvoicePage() {
   const invoice = usePublicInvoice(token)
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md px-4 py-6">
+    <main className="mx-auto min-h-dvh max-w-md px-4 py-6">
       <header className="mb-5 flex items-center justify-center gap-2 text-muted-foreground">
         <BookOpenCheck className="size-5 text-primary" />
         <span className="text-sm font-medium">Thông báo học phí</span>
@@ -116,6 +116,6 @@ export function PublicInvoicePage() {
           )
         })()
       )}
-    </div>
+    </main>
   )
 }
